@@ -39,17 +39,26 @@ export const phraseService = {
   async checkPhraseExists(english, tangkhul) {
     if (!english && !tangkhul) return false;
     
-    const { data, error } = await supabase
-      .from('phrases')
-      .select('id')
-      .or(`english.ilike.${english},tangkhul.ilike.${tangkhul}`)
-      .limit(1)
-
-    if (error) {
-      console.error('Error checking if phrase exists:', error)
-      return false
+    if (english) {
+      const { data: engData } = await supabase
+        .from('phrases')
+        .select('id')
+        .ilike('english', english)
+        .limit(1)
+        
+      if (engData && engData.length > 0) return true;
     }
 
-    return data && data.length > 0
+    if (tangkhul) {
+      const { data: tanData } = await supabase
+        .from('phrases')
+        .select('id')
+        .ilike('tangkhul', tangkhul)
+        .limit(1)
+
+      if (tanData && tanData.length > 0) return true;
+    }
+
+    return false;
   }
 }
