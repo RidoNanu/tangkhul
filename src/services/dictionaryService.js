@@ -68,5 +68,25 @@ export const dictionaryService = {
       throw error
     }
     return data
+  },
+
+  /**
+   * Check if a word already exists (case-insensitive exact match for english or tangkhul)
+   */
+  async checkWordExists(english, tangkhul) {
+    if (!english && !tangkhul) return false;
+    
+    const { data, error } = await supabase
+      .from('words')
+      .select('id')
+      .or(`english.ilike.${english},tangkhul.ilike.${tangkhul}`)
+      .limit(1)
+
+    if (error) {
+      console.error('Error checking if word exists:', error)
+      return false
+    }
+
+    return data && data.length > 0
   }
 }

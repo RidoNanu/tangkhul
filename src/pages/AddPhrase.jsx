@@ -27,9 +27,19 @@ export function AddPhrase() {
     setError(null)
     
     try {
+      const englishClean = formData.english.trim().toLowerCase()
+      const tangkhulClean = formData.tangkhul.trim()
+      
+      const exists = await phraseService.checkPhraseExists(englishClean, tangkhulClean)
+      if (exists) {
+        setError('This phrase or translation already exists in the dictionary.')
+        setLoading(false)
+        return
+      }
+
       await phraseService.addPhrase({
-        english: formData.english.trim().toLowerCase(), // normalize english
-        tangkhul: formData.tangkhul.trim()
+        english: englishClean,
+        tangkhul: tangkhulClean
       })
       navigate('/sentence')
     } catch (err) {

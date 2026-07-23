@@ -31,5 +31,25 @@ export const phraseService = {
       throw error
     }
     return data
+  },
+
+  /**
+   * Check if a phrase already exists (case-insensitive exact match for english or tangkhul)
+   */
+  async checkPhraseExists(english, tangkhul) {
+    if (!english && !tangkhul) return false;
+    
+    const { data, error } = await supabase
+      .from('phrases')
+      .select('id')
+      .or(`english.ilike.${english},tangkhul.ilike.${tangkhul}`)
+      .limit(1)
+
+    if (error) {
+      console.error('Error checking if phrase exists:', error)
+      return false
+    }
+
+    return data && data.length > 0
   }
 }
