@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { Navbar } from './components/layout/Navbar'
 import { Home } from './pages/Home'
@@ -11,7 +11,7 @@ import { NotFound } from './pages/NotFound'
 function App() {
   return (
     <ThemeProvider>
-      <Router basename="/tangkhul">
+      <Router>
         <div className="min-h-screen flex flex-col bg-[var(--bg-color)] text-[var(--text-color)] transition-colors duration-300">
           <Navbar />
           <main className="flex-1 w-full h-full">

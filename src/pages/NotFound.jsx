@@ -10,7 +10,7 @@ export function NotFound() {
         The page you are looking for doesn't exist or has been moved.
       </p>
       <Link to="/" className="btn btn-primary flex items-center gap-2">
-        <FiHome className="w-5 h-5" /> Back to Home
+        <FiHome className="w-5 h-5" /> Return to Home
       </Link>
     </div>
   )
